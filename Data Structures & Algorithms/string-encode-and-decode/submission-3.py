@@ -1,0 +1,18 @@
+class Solution:
+
+    def encode(self, strs: List[str]) -> str:
+        curr = ''
+        for word in strs:
+            curr += str(len(word))+ '#' + word
+        return curr
+    def decode(self, s: str) -> List[str]:
+        i, res = 0, []
+        
+        while i < len(s):
+            j = i
+            while s[j] != '#':
+                j += 1
+            length = int(s[i:j])
+            res.append(s[j+1:j+1+length])
+            i = j + 1+ length
+        return res
